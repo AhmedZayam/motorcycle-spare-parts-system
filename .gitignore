@@ -1,0 +1,34 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Databases and backups
+*.db
+*.sqlite
+*.sqlite3
+*.msbk
+*.bak
+backups/
+database/
+
+# Build output
+build/
+dist/
+installer_output/
+*.exe
+*.zip
+
+# Secrets
+.env
+.env.*
+*.pem
+*.key
+secrets/
+
+# Logs and temporary files
+*.log
+*.tmp
+.DS_Store
+Thumbs.db

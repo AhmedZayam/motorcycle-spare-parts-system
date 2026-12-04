@@ -1,0 +1,36 @@
+﻿name: Bug report
+description: Report a problem encountered during beta testing
+title: "[BUG] "
+labels: ["bug", "beta-testing"]
+body:
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      placeholder: Windows version and build
+    validations:
+      required: true
+  - type: input
+    id: feature
+    attributes:
+      label: Feature being tested
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result or error message
+    validations:
+      required: true
