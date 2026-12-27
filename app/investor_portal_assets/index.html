@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Investor Dashboard | Motorcycle Spare Parts</title>
+<link rel="stylesheet" href="/investor/assets/style.css">
+<script src="/investor/assets/app.js" defer></script>
+</head>
+<body>
+<header class="header"><div class="brand"><span class="symbol" aria-hidden="true">MS</span><div><strong>Motorcycle Spare Parts</strong><small>Investor Portal · Read-only</small></div></div><div id="account-header" hidden><span id="account-name"></span><button id="signout" class="quiet" type="button">Sign out</button></div></header>
+<main>
+<section id="signin" class="signin-card" aria-labelledby="signin-title">
+ <div class="eyebrow">INVESTOR ACCESS</div><h1 id="signin-title">Welcome back</h1>
+ <p>Sign in to see your own inventory and business figures. Your shop must synchronize the latest data first.</p>
+ <form id="login-form" autocomplete="on">
+  <label>Shop code <span class="hint">(provided by the shop)</span><input name="shop" id="shop" required pattern="[a-f0-9]{64}" maxlength="64" placeholder="64-character shop code" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+  <label>Username<input name="username" id="username" required maxlength="40" autocomplete="username" autocapitalize="off"></label>
+  <label>Password<input name="password" id="password" type="password" required autocomplete="current-password"></label>
+  <button id="login-button" class="primary" type="submit">Sign in securely</button>
+ </form>
+ <p class="muted">Accounts are created by the shop. This local test portal is not available on the internet.</p>
+</section>
+<section id="app" hidden>
+ <div class="welcome"><div><div class="eyebrow">YOUR BUSINESS · CURRENT SYNCHRONIZED DATA</div><h1 id="heading">Investor overview</h1><p id="sync-info" class="muted"></p></div><button id="refresh" class="outline">Refresh</button></div>
+ <div id="error" class="alert" hidden role="alert"></div>
+ <section class="stats" id="stats" aria-label="My summary"></section>
+ <nav class="tabs" aria-label="Reports"><button class="selected" data-tab="inventory">Inventory</button><button data-tab="sales">Recent sales</button><button data-tab="receivables">Customer balances</button><button data-tab="monthly">Monthly trend</button><button data-tab="factory">Factory (collective)</button></nav>
+ <section class="data-panel">
+  <div class="panel-head"><div><h2 id="report-title">My inventory</h2><p class="muted" id="report-note"></p></div></div>
+  <div class="filters"><label>From date <input id="date-from" type="date" min="2000-01-01" max="2100-12-31"></label><label>To date <input id="date-to" type="date" min="2000-01-01" max="2100-12-31"></label><button class="outline" id="clear-dates">Clear dates</button></div>
+  <div class="actions"><button class="outline" id="pdf">PDF report</button><button class="outline" id="excel">Excel report</button></div>
+  <div class="table-scroll"><table><thead id="table-head"></thead><tbody id="table-body"></tbody></table></div>
+  <p id="row-summary" class="muted small"></p>
+ </section>
+ <section class="security"><h2>Password & session</h2><p class="muted">Changing your password signs you out of all devices.</p>
+  <form id="password-form" class="password-form"><label>Current password<input id="old-pass" type="password" autocomplete="current-password" required></label><label>New password <span class="hint">(12+ characters)</span><input id="new-pass" type="password" minlength="12" autocomplete="new-password" required></label><button class="outline" type="submit">Change password</button></form>
+ </section>
+</section>
+<div id="notice" class="notice" role="status" aria-live="polite"></div>
+</main>
+<footer><span>Read-only investor access. All amounts in Pakistani Rupees (PKR).</span><span>Local test portal · No public hosting configured</span></footer>
+</body></html>

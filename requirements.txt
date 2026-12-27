@@ -1,0 +1,4 @@
+# Runtime dependencies for the Collective Edition desktop application.
+cryptography==50.0.2
+reportlab==4.5.1
+Pillow==13.0.0
